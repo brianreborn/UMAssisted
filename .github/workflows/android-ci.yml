@@ -1,11 +1,11 @@
-# Closed-source app CI (REQ-P3). Compile + unit tests on GitHub-hosted runners.
+# App CI (REQ-P3). Compile + unit tests on GitHub-hosted runners.
 # Device install / liveDebug stays on the desktop ADB host (sibling public repo
 # at ../UMAssisted, see app/build.gradle captureScreen).
-name: CI
+name: Android CI
 
 on:
   push:
-    branches: [master]
+    branches: [master, beta]
   pull_request:
   workflow_dispatch:
 
