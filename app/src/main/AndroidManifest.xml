@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- No INTERNET permission (REQ-S1) -->
+
+    <!-- Required for the AccessibilityService's startForeground() call — an Android OS
+         mechanic for foreground services (keeps this service alive/prioritized), NOT
+         related to REQ-A7's kill switch (that's the on-screen overlay, a separate
+         mechanism). Without these two, onServiceConnected() throws SecurityException on
+         every bind attempt and the OS marks the service "crashed", permanently refusing
+         to rebind it until manually toggled off/on in Settings. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- On-device speech recognition only (REQ-V2/REQ-S1 — no network/cloud STT). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <application
+        android:name=".UMAssistedApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+
+        <!-- AccessibilityService declaration (REQ-M1, REQ-PL4 API 30+) -->
+        <service
+            android:name=".UMAssistedAccessibilityService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:foregroundServiceType="specialUse"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+            <!-- Required alongside foregroundServiceType="specialUse" on API 34+. -->
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Accessibility service: on-device tap/dialogue automation assistance for a player with limited mobility." />
+        </service>
+
+        <!-- Simple launcher activity for settings / overlay toggle (REQ-A7) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

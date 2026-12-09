@@ -3,3 +3,35 @@
 # existed here previously — 547MB of source snapshots and built APKs across 14
 # commits — and was purged from history on 2026-08-12. Never re-add it.
 /private/
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+**/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+# Built APKs are never committed — they bloat history on every build (this is
+# how ~547MB of APKs ended up in the public repo). Release builds are published
+# as GitHub Release assets instead; see scripts/release.sh.
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+.kotlin/
+sdk/
+.android-sdk/
+*.log
+
+# Release signing — local to each machine, never committed.
+/keystore.properties
+*.keystore.jks
+*.jks
+*.keystore
+# Release staging output (scripts/release.sh) — published as GH Release assets.
+/dist/
